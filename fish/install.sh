@@ -1,7 +1,7 @@
 #!/bin/bash
 FISHDIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
 
-if test ! $(which fish); then
+if ! command -v fish >/dev/null 2>&1; then
 	sh "$FISHDIR/../brew/install.sh"
 	echo "Fishshell installing"
 	brew install fish

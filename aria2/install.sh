@@ -2,7 +2,7 @@
 
 ARIA2DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
 
-if test ! $(which aria2c); then
+if ! command -v aria2c >/dev/null 2>&1; then
 	sh "$ARIA2DIR/../brew/install.sh"
 	echo "aria2 installing"
 	brew install aria2
